@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAJ DARBAR - Review & Reward</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Roboto:wght@400;500&display=swap');
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      background: linear-gradient(160deg, #111, #1c1c1c);
+      color: #eaeaea;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    header {
+      background: #000;
+      color: #d4af37;
+      padding: 20px;
+      font-size: 2rem;
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 1.5px;
+    }
+    .container {
+      padding: 50px 20px;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      color: #d4af37;
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 1rem;
+      color: #ccc;
+    }
+    .review-btn {
+      display: inline-block;
+      background: #d4af37;
+      color: #000;
+      font-size: 1.2rem;
+      padding: 12px 35px;
+      margin: 25px 0;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    .review-btn:hover {
+      background: #b89628;
+    }
+    .reward {
+      margin-top: 30px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #d4af37;
+      border-radius: 12px;
+      display: none;
+    }
+    .reward h3 {
+      color: #d4af37;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+    .reward p {
+      color: #e0e0e0;
+      font-size: 1.05rem;
+    }
+    footer {
+      background: #000;
+      color: #aaa;
+      padding: 12px;
+      font-size: 0.9rem;
+    }
+    footer b {
+      color: #d4af37;
+    }
+  </style>
+</head>
+<body>
+
+  <header>RAJ DARBAR</header>
+
+  <div class="container">
+    <h2>We Value Your Feedback</h2>
+    <p>Share your dining experience and unlock exclusive rewards.</p>
+
+    <!-- Review Button -->
+    <a class="review-btn" id="reviewBtn"
+       href="https://search.google.com/local/writereview?placeid=ChIJzfTc06RpfDkRYrxS8Y46lJc">
+       ⭐ Write a Review
+    </a>
+
+    <!-- Reward Section -->
+    <div class="reward" id="rewardBox">
+      <h3>🎉 Congratulations! 🎉</h3>
+      <p>You’ve unlocked <b>10% OFF</b> on your bill.</p>
+      <p>👉 Show this screen at our billing counter to claim your discount.</p>
+    </div>
+  </div>
+
+  <footer>
+    Thank you for visiting <b>RAJ DARBAR</b> <br>
+    Customised Bottles by <b>CustomQuench</b> 📞 9131667370
+  </footer>
+
+  <script>
+    // Button click par flag save karo
+    document.getElementById("reviewBtn").addEventListener("click", function() {
+      sessionStorage.setItem("reviewDone", "yes");
+    });
+
+    // Page load par check karo
+    window.onload = function() {
+      if (sessionStorage.getItem("reviewDone") === "yes") {
+        document.getElementById("reviewBtn").style.display = "none";
+        document.getElementById("rewardBox").style.display = "block";
+      }
+    }
+
+    // Back hone par reload force karo
+    window.addEventListener("pageshow", function(event) {
+      if (event.persisted) {
+        window.location.reload();
+      }
+    });
+  </script>
+
+</body>
+</html>
